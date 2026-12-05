@@ -2,7 +2,6 @@
 -- 02_ddl_extended.sql  |  Phase 2: roles, new tables, vector columns,
 --                         constraints, indexes, ALTER / DROP demo
 -- =====================================================================
-\c talentmatch
 
 -- ---- Extensions ------------------------------------------------------
 CREATE EXTENSION IF NOT EXISTS vector;     -- pgvector (vector type + <=> operator)

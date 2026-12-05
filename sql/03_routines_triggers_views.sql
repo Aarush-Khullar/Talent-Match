@@ -2,7 +2,6 @@
 -- 03_routines_triggers_views.sql  |  Views, functions, procedures,
 --                                    triggers, transaction demo
 -- =====================================================================
-\c talentmatch
 
 -- =====================  VIEWS  =======================================
 

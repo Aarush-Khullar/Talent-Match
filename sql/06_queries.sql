@@ -1,7 +1,6 @@
 -- =====================================================================
 -- 06_queries.sql  |  Important queries and transaction demo
 -- =====================================================================
-\c talentmatch
 
 -- 7.1  Simple query with GROUP BY, HAVING, aggregate -------------------------
 -- Applications per internship (only those with 2 or more applicants)
