@@ -1,14 +1,5 @@
 # TalentMatch - Intelligent Internship & Skill Matching Platform
 
-DBMS Level 3 project - PES University
-
-| Team member | SRN |
-|---|---|
-| Aks Raj Singh | PES2UG24CS044 |
-| Aarush Khullar | PES2UG24CS014 |
-
-Guide: Deena Hijam
-
 TalentMatch connects students and recruiters. Structured data lives in **PostgreSQL**
 (constraints, triggers, stored procedures, views, transactions) and the meaning of resumes and
 internship descriptions is stored as **pgvector** embeddings, so students get internships ranked by
