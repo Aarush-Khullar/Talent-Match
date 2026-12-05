@@ -2,7 +2,6 @@
 -- 04_seed_dml.sql  |  Sample data (INSERT) and UPDATE / DELETE demos
 --   Demo logins -> students: Student@123   recruiters: Recruiter@123
 -- =====================================================================
-\c talentmatch
 
 -- ---- companies -------------------------------------------------------
 INSERT INTO companies (name, industry, website, location) VALUES
