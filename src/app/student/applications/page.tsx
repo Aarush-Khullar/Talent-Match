@@ -26,34 +26,60 @@ export default function ApplicationsPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">My applications</h1>
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      {apps.length === 0 ? <p className="text-sm text-gray-500">You have not applied to any internship yet.</p> : (
-        <div className="card divide-y p-0">
+      <h1 className="tm-heading text-2xl font-bold">My applications</h1>
+
+      {error && <p className="text-sm text-[var(--danger)]">{error}</p>}
+
+      {apps.length === 0 ? (
+        <p className="text-sm tm-muted">You have not applied to any internship yet.</p>
+      ) : (
+        <div className="tm-card divide-y divide-[var(--border)] p-0">
           {apps.map((a) => (
             <div key={a.application_id} className="p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div className="font-semibold">{a.title}</div>
-                  <div className="text-sm text-gray-600">{a.company} · applied {a.applied_at.slice(0, 10)}</div>
+                  <div className="font-semibold text-[var(--foreground)]">{a.title}</div>
+                  <div className="text-sm tm-muted">
+                    {a.company} · applied {a.applied_at.slice(0, 10)}
+                  </div>
                 </div>
+
                 <div className="flex items-center gap-3">
-                  {a.match_score != null && <span className="text-sm font-semibold text-indigo-700">{Math.round(Number(a.match_score) * 100)}% match</span>}
+                  {a.match_score != null && (
+                    <span className="text-sm font-semibold text-[var(--accent)]">
+                      {Math.round(Number(a.match_score) * 100)}% match
+                    </span>
+                  )}
+
                   <StatusBadge status={a.status} />
-                  <button className="btn-secondary" onClick={() => setOpen(open === a.application_id ? null : a.application_id)}>
+
+                  <button
+                    className="btn-secondary"
+                    onClick={() => setOpen(open === a.application_id ? null : a.application_id)}
+                  >
                     {open === a.application_id ? "Hide history" : "History"}
                   </button>
+
                   {["Applied", "Under Review"].includes(a.status) && (
-                    <button className="btn-danger" onClick={() => withdraw(a.application_id)}>Withdraw</button>
+                    <button className="btn-danger" onClick={() => withdraw(a.application_id)}>
+                      Withdraw
+                    </button>
                   )}
                 </div>
               </div>
+
               {open === a.application_id && (
-                <ol className="mt-3 space-y-1 border-l-2 border-indigo-200 pl-4 text-sm">
+                <ol className="mt-3 space-y-1 border-l-2 border-[var(--primary)] pl-4 text-sm">
                   {a.history.map((h, k) => (
                     <li key={k}>
-                      <span className="text-gray-500">{String(h.at).replace("T", " ").slice(0, 16)}</span>{" "}
-                      {h.old ? <>{h.old} → <b>{h.new}</b></> : <>Submitted as <b>{h.new}</b></>}
+                      <span className="tm-muted">
+                        {String(h.at).replace("T", " ").slice(0, 16)}
+                      </span>{" "}
+                      {h.old ? (
+                        <>{h.old} → <b className="text-[var(--foreground)]">{h.new}</b></>
+                      ) : (
+                        <>Submitted as <b className="text-[var(--foreground)]">{h.new}</b></>
+                      )}
                     </li>
                   ))}
                 </ol>

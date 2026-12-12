@@ -20,10 +20,25 @@ export default function ApplicantsPage() {
 
   return (
     <div className="space-y-4">
-      <Link href="/recruiter/dashboard" className="text-sm text-indigo-700 underline">&larr; Back to dashboard</Link>
-      <h1 className="text-2xl font-bold">Applicants{title ? ` · ${title}` : ""}</h1>
-      <p className="text-sm text-gray-600">Ranked by semantic similarity between each candidate&apos;s profile and the internship description.</p>
-      {error ? <p className="text-sm text-red-600">{error}</p> : <div className="card"><ApplicationTable rows={rows} onChange={load} /></div>}
+      <Link href="/recruiter/dashboard" className="text-sm text-[var(--accent)] underline">
+        &larr; Back to dashboard
+      </Link>
+
+      <h1 className="tm-heading text-2xl font-bold">
+        Applicants{title ? ` · ${title}` : ""}
+      </h1>
+
+      <p className="text-sm tm-muted">
+        Ranked by semantic similarity between each candidate&apos;s profile and the internship description.
+      </p>
+
+      {error ? (
+        <p className="text-sm text-[var(--danger)]">{error}</p>
+      ) : (
+        <div className="tm-card">
+          <ApplicationTable rows={rows} onChange={load} />
+        </div>
+      )}
     </div>
   );
 }

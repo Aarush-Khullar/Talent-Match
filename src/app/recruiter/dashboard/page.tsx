@@ -35,10 +35,12 @@ export default function RecruiterDashboard() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Recruiter dashboard</h1>
+        <h1 className="tm-heading text-2xl font-bold">Recruiter dashboard</h1>
         <Link href="/recruiter/internships/new" className="btn">Post internship</Link>
       </div>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+
+      {error && <p className="text-sm text-[var(--danger)]">{error}</p>}
+
       {data && (
         <>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -47,24 +49,41 @@ export default function RecruiterDashboard() {
             <StatCard label="Shortlisted" value={data.totals.shortlisted} />
             <StatCard label="Selected" value={data.totals.selected} />
           </div>
-          <div className="card overflow-x-auto p-0">
+
+          <div className="tm-card overflow-x-auto p-0">
             <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="border-b bg-gray-50 text-xs uppercase text-gray-500">
-                <tr><th className="p-3">Internship</th><th className="p-3">Status</th><th className="p-3">Applicants</th>
-                  <th className="p-3">Shortlisted</th><th className="p-3">Avg match</th><th className="p-3">Deadline</th><th className="p-3"></th></tr>
+              <thead className="border-b border-[var(--border)] bg-[var(--surface-secondary)] text-xs uppercase tm-muted">
+                <tr>
+                  <th className="p-3">Internship</th>
+                  <th className="p-3">Status</th>
+                  <th className="p-3">Applicants</th>
+                  <th className="p-3">Shortlisted</th>
+                  <th className="p-3">Avg match</th>
+                  <th className="p-3">Deadline</th>
+                  <th className="p-3"></th>
+                </tr>
               </thead>
+
               <tbody>
                 {data.internships.map((r) => (
-                  <tr key={r.internship_id} className="border-b">
-                    <td className="p-3 font-medium">{r.title}</td>
+                  <tr key={r.internship_id} className="border-b border-[var(--border)] last:border-0">
+                    <td className="p-3 font-medium text-[var(--foreground)]">{r.title}</td>
                     <td className="p-3"><StatusBadge status={r.status} /></td>
-                    <td className="p-3">{r.total_applications} / {r.max_applicants}</td>
-                    <td className="p-3">{r.shortlisted}</td>
-                    <td className="p-3">{r.avg_match_score != null ? `${Math.round(Number(r.avg_match_score) * 100)}%` : "-"}</td>
-                    <td className="p-3">{r.deadline ? String(r.deadline).slice(0, 10) : "-"}</td>
+                    <td className="p-3 tm-muted">{r.total_applications} / {r.max_applicants}</td>
+                    <td className="p-3 tm-muted">{r.shortlisted}</td>
+                    <td className="p-3 tm-muted">
+                      {r.avg_match_score != null ? `${Math.round(Number(r.avg_match_score) * 100)}%` : "-"}
+                    </td>
+                    <td className="p-3 tm-muted">
+                      {r.deadline ? String(r.deadline).slice(0, 10) : "-"}
+                    </td>
                     <td className="flex gap-2 p-3">
-                      <Link className="btn" href={`/recruiter/internships/${r.internship_id}/applicants`}>Applicants</Link>
-                      <button className="btn-secondary" onClick={() => toggle(r)}>{r.status === "Open" ? "Close" : "Reopen"}</button>
+                      <Link className="btn" href={`/recruiter/internships/${r.internship_id}/applicants`}>
+                        Applicants
+                      </Link>
+                      <button className="btn-secondary" onClick={() => toggle(r)}>
+                        {r.status === "Open" ? "Close" : "Reopen"}
+                      </button>
                     </td>
                   </tr>
                 ))}

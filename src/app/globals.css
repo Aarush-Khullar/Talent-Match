@@ -2,12 +2,183 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer components {
-  .btn { @apply inline-flex items-center justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50; }
-  .btn-secondary { @apply inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50; }
-  .btn-danger { @apply inline-flex items-center justify-center rounded-md border border-red-300 bg-white px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-50; }
-  .input { @apply w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500; }
-  .label { @apply mb-1 block text-sm font-medium text-gray-700; }
-  .card { @apply rounded-lg border border-gray-200 bg-white p-4 shadow-sm; }
+/* =====================================
+   TALENTMATCH - CENTRAL THEME
+===================================== */
+
+:root {
+  /* Main surfaces */
+  --background: #080D18;
+  --surface: #111827;
+  --surface-secondary: #0B1220;
+  --surface-hover: #1E293B;
+
+  /* Brand */
+  --primary: #2563EB;
+  --primary-hover: #3B82F6;
+  --accent: #60A5FA;
+
+  /* Text */
+  --foreground: #F8FAFC;
+  --muted: #94A3B8;
+  --subtle: #64748B;
+  --label: #CBD5E1;
+
+  /* Borders */
+  --border: #334155;
+
+  /* Status */
+  --success: #34D399;
+  --warning: #FBBF24;
+  --danger: #F87171;
+  --info: #60A5FA;
+  --danger-surface: #1C121A;
+  --danger-hover: #3B1720;
 }
-body { @apply bg-gray-50 text-gray-900; }
+
+/* =====================================
+   BASE STYLES
+===================================== */
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--foreground);
+  }
+
+  p {
+    color: inherit;
+  }
+
+  input, select, textarea {
+    color-scheme: dark;
+  }
+}
+
+/* =====================================
+   REUSABLE COMPONENTS
+===================================== */
+
+@layer components {
+  .tm-page {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  /* CARDS */
+  .tm-card,
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    @apply rounded-2xl p-5;
+  }
+
+  /* INPUTS */
+  .tm-input,
+  .input {
+    background: var(--surface-secondary);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    @apply w-full rounded-xl px-4 py-3 text-sm outline-none transition;
+  }
+
+  .tm-input::placeholder,
+  .input::placeholder {
+    color: var(--subtle);
+  }
+
+  .tm-input:focus,
+  .input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+  }
+
+  .tm-input:disabled,
+  .input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* LABELS */
+  .tm-label,
+  .label {
+    color: var(--label);
+    @apply mb-2 block text-sm font-medium;
+  }
+
+  /* PRIMARY BUTTON */
+  .tm-btn,
+  .btn {
+    background: var(--primary);
+    color: white;
+    @apply inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold transition;
+  }
+
+  .tm-btn:hover,
+  .btn:hover {
+    background: var(--primary-hover);
+  }
+
+  .tm-btn:disabled,
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* SECONDARY BUTTON */
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    @apply inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-medium transition;
+  }
+
+  .btn-secondary:hover {
+    background: var(--surface-hover);
+  }
+
+  /* DANGER BUTTON */
+  .btn-danger {
+    background: var(--danger-surface);
+    color: var(--danger);
+    border: 1px solid rgb(248 113 113 / 25%);
+    @apply inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-medium transition;
+  }
+
+  .btn-danger:hover {
+    background: var(--danger-hover);
+  }
+
+  /* TYPOGRAPHY */
+  .tm-heading {
+    color: var(--foreground);
+    @apply font-semibold;
+  }
+
+  .tm-muted {
+    color: var(--muted);
+  }
+
+  .tm-subtle {
+    color: var(--subtle);
+  }
+
+  .tm-accent {
+    color: var(--accent);
+  }
+
+  /* BORDERS */
+  .tm-border {
+    border-color: var(--border);
+  }
+}

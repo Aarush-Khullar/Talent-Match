@@ -21,21 +21,33 @@ export default function RecommendationsPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold">Recommended for you</h1>
-        <p className="text-sm text-gray-600">
+        <h1 className="tm-heading text-2xl font-bold">Recommended for you</h1>
+        <p className="text-sm tm-muted">
           Ranked by semantic similarity between your profile and each internship (pgvector, cosine distance).
         </p>
       </div>
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      {loading ? <p className="text-sm text-gray-500">Loading...</p> : !personalised ? (
-        <p className="card text-sm text-gray-600">
-          No profile embedding yet. Add resume text and skills in <Link className="underline" href="/student/profile">Profile</Link>, then come back.
+
+      {error && <p className="text-sm text-[var(--danger)]">{error}</p>}
+
+      {loading ? (
+        <p className="text-sm tm-muted">Loading...</p>
+      ) : !personalised ? (
+        <p className="tm-card text-sm tm-muted">
+          No profile embedding yet. Add resume text and skills in{" "}
+          <Link className="text-[var(--accent)] underline" href="/student/profile">
+            Profile
+          </Link>
+          , then come back.
         </p>
       ) : items.length === 0 ? (
-        <p className="text-sm text-gray-500">No open internships to recommend right now.</p>
+        <p className="text-sm tm-muted">
+          No open internships to recommend right now.
+        </p>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
-          {items.map((i) => <InternshipCard key={i.internship_id} item={i} />)}
+          {items.map((i) => (
+            <InternshipCard key={i.internship_id} item={i} />
+          ))}
         </div>
       )}
     </div>

@@ -45,27 +45,46 @@ export default function ProfilePage() {
 
   return (
     <form onSubmit={save} className="space-y-4">
-      <h1 className="text-2xl font-bold">My profile</h1>
-      <div className="card grid gap-4 md:grid-cols-2">
-        <div><label className="label">Name</label><input className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
-        <div><label className="label">Email</label><input className="input bg-gray-100" value={form.email} disabled /></div>
-        <div><label className="label">Phone</label><input className="input" placeholder="10-15 digits" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
-        <div><label className="label">Department</label><input className="input" value={form.department} onChange={(e) => setForm({ ...form, department: e.target.value })} /></div>
+      <h1 className="tm-heading text-2xl font-bold">My profile</h1>
+
+      <div className="tm-card grid gap-4 md:grid-cols-2">
+        <div>
+          <label className="label">Name</label>
+          <input className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+        </div>
+
+        <div>
+          <label className="label">Email</label>
+          <input className="input opacity-60" value={form.email} disabled />
+        </div>
+
+        <div>
+          <label className="label">Phone</label>
+          <input className="input" placeholder="10-15 digits" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+        </div>
+
+        <div>
+          <label className="label">Department</label>
+          <input className="input" value={form.department} onChange={(e) => setForm({ ...form, department: e.target.value })} />
+        </div>
+
         <div className="md:col-span-2">
           <label className="label">Resume / about you (this text is converted into your profile embedding)</label>
           <textarea rows={5} className="input" value={form.resume_text} onChange={(e) => setForm({ ...form, resume_text: e.target.value })} />
         </div>
       </div>
 
-      <div className="card">
-        <h2 className="mb-2 font-semibold">Skills</h2>
+      <div className="tm-card">
+        <h2 className="mb-2 font-semibold text-[var(--foreground)]">Skills</h2>
         <div className="grid gap-2 md:grid-cols-2">
           {all.map((s) => (
-            <div key={s.skill_id} className="flex items-center justify-between gap-2 rounded border p-2 text-sm">
-              <label className="flex items-center gap-2">
+            <div key={s.skill_id} className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-secondary)] p-2 text-sm">
+              <label className="flex items-center gap-2 text-[var(--foreground)]">
                 <input type="checkbox" checked={!!mine[s.skill_id]} onChange={() => toggle(s.skill_id)} />
-                {s.name} <span className="text-xs text-gray-400">{s.category}</span>
+                {s.name}
+                <span className="text-xs tm-muted">{s.category}</span>
               </label>
+
               {mine[s.skill_id] && (
                 <select className="input !w-auto" value={mine[s.skill_id]} onChange={(e) => setMine({ ...mine, [s.skill_id]: e.target.value })}>
                   {LEVELS.map((l) => <option key={l}>{l}</option>)}
@@ -75,8 +94,16 @@ export default function ProfilePage() {
           ))}
         </div>
       </div>
-      {msg && <p className={`text-sm ${msg.error ? "text-red-600" : "text-green-700"}`}>{msg.text}</p>}
-      <button className="btn" disabled={busy}>{busy ? "Saving..." : "Save profile"}</button>
+
+      {msg && (
+        <p className={`text-sm ${msg.error ? "text-[var(--danger)]" : "text-[var(--success)]"}`}>
+          {msg.text}
+        </p>
+      )}
+
+      <button className="btn" disabled={busy}>
+        {busy ? "Saving..." : "Save profile"}
+      </button>
     </form>
   );
 }

@@ -28,33 +28,51 @@ export default function ApplicationTable({ rows, onChange }: { rows: Applicant[]
     }
   }
 
-  if (!rows.length) return <p className="text-sm text-gray-500">No applications yet.</p>;
+  if (!rows.length) return <p className="text-sm tm-muted">No applications yet.</p>;
 
   return (
     <div className="overflow-x-auto">
-      {error && <p className="mb-2 text-sm text-red-600">{error}</p>}
+      {error && <p className="mb-2 text-sm text-[var(--danger)]">{error}</p>}
+
       <table className="w-full min-w-[720px] text-left text-sm">
-        <thead className="border-b bg-gray-50 text-xs uppercase text-gray-500">
+        <thead className="border-b border-[var(--border)] bg-[var(--surface-secondary)] text-xs uppercase tm-muted">
           <tr>
-            <th className="p-2">#</th><th className="p-2">Candidate</th><th className="p-2">Skills</th>
-            <th className="p-2">Match</th><th className="p-2">Status</th><th className="p-2">Change status</th>
+            <th className="p-2">#</th>
+            <th className="p-2">Candidate</th>
+            <th className="p-2">Skills</th>
+            <th className="p-2">Match</th>
+            <th className="p-2">Status</th>
+            <th className="p-2">Change status</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={r.application_id} className="border-b align-top">
-              <td className="p-2">{i + 1}</td>
+            <tr key={r.application_id} className="border-b border-[var(--border)] align-top last:border-0">
+              <td className="p-2 tm-muted">{i + 1}</td>
+
               <td className="p-2">
-                <div className="font-medium">{r.name}</div>
-                <div className="text-xs text-gray-500">{r.email}{r.department ? ` · ${r.department}` : ""}</div>
+                <div className="font-medium text-[var(--foreground)]">{r.name}</div>
+                <div className="text-xs tm-muted">
+                  {r.email}{r.department ? ` · ${r.department}` : ""}
+                </div>
               </td>
-              <td className="p-2 text-xs text-gray-600">{r.skills || "-"}</td>
-              <td className="p-2 font-semibold text-indigo-700">
+
+              <td className="p-2 text-xs tm-muted">{r.skills || "-"}</td>
+
+              <td className="p-2 font-semibold text-[var(--accent)]">
                 {r.similarity != null ? `${Math.round(Number(r.similarity) * 100)}%` : "-"}
               </td>
-              <td className="p-2"><StatusBadge status={r.status} /></td>
+
               <td className="p-2">
-                <select className="input !w-auto" value={r.status} onChange={(e) => setStatus(r.application_id, e.target.value)}>
+                <StatusBadge status={r.status} />
+              </td>
+
+              <td className="p-2">
+                <select
+                  className="input !w-auto"
+                  value={r.status}
+                  onChange={(e) => setStatus(r.application_id, e.target.value)}
+                >
                   {STATUSES.map((s) => <option key={s}>{s}</option>)}
                 </select>
               </td>

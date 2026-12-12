@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -58,127 +57,111 @@ export default function RegisterPage() {
     }
   }
 
-  const inputClass =
-    "w-full rounded-xl border border-slate-700 bg-[#0B1220] px-4 py-3 text-sm text-white placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
-
-  const labelClass =
-    "mb-2 block text-sm font-semibold text-slate-300";
-
   return (
-    <main className="min-h-screen bg-[#080D18] flex items-center justify-center p-4 md:p-8">
-
-      <div className="w-full max-w-6xl min-h-[700px] overflow-hidden rounded-3xl border border-slate-700/60 bg-[#111827] shadow-2xl shadow-black/40 grid md:grid-cols-2">
+    <main className="flex min-h-screen items-center justify-center bg-[var(--background)] p-4 md:p-8">
+      <div className="grid min-h-[700px] w-full max-w-6xl overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl shadow-black/40 md:grid-cols-2">
 
         {/* LEFT PANEL */}
-        <div className="relative hidden md:flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0B1425] via-[#101D35] to-[#142B49] p-12 text-white">
-
-          <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl" />
-          <div className="absolute -bottom-20 -left-20 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl" />
+        <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[var(--surface-secondary)] via-[var(--surface)] to-[var(--surface-hover)] p-12 text-[var(--foreground)] md:flex">
+          <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[var(--primary)]/10 blur-3xl" />
+          <div className="absolute -bottom-20 -left-20 h-80 w-80 rounded-full bg-[var(--accent)]/10 blur-3xl" />
 
           <div className="relative z-10">
             <h1 className="text-3xl font-bold tracking-tight">
-              TalentMatch<span className="text-blue-400">.</span>
+              TalentMatch<span className="text-[var(--accent)]">.</span>
             </h1>
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm tm-muted">
               Where talent meets opportunity.
             </p>
           </div>
 
           <div className="relative z-10 max-w-md">
-
-            <div className="mb-6 inline-flex rounded-full border border-blue-400/20 bg-blue-400/10 px-4 py-2 text-sm text-blue-300">
+            <div className="mb-6 inline-flex rounded-full border border-[var(--primary)]/20 bg-[var(--primary)]/10 px-4 py-2 text-sm text-[var(--accent)]">
               Join the community
             </div>
 
             <h2 className="text-4xl font-bold leading-tight tracking-tight">
               Your next opportunity starts with
-              <span className="text-blue-400"> one connection.</span>
+              <span className="text-[var(--accent)]"> one connection.</span>
             </h2>
 
-            <p className="mt-6 leading-7 text-slate-400">
+            <p className="mt-6 leading-7 tm-muted">
               Create your TalentMatch account and discover a smarter way
               to connect skills, people and opportunities.
             </p>
 
             <div className="mt-10 space-y-4">
-
-              <div className="flex items-center gap-4 rounded-2xl border border-slate-700 bg-white/[0.04] p-5">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/10 text-xl text-blue-400">
+              <div className="flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-white/[0.04] p-5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--primary)]/10 text-xl text-[var(--accent)]">
                   01
                 </div>
                 <div>
-                  <p className="font-semibold text-white">Create your profile</p>
-                  <p className="mt-1 text-sm text-slate-400">
+                  <p className="font-semibold text-[var(--foreground)]">Create your profile</p>
+                  <p className="mt-1 text-sm tm-muted">
                     Showcase your skills and experience.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 rounded-2xl border border-slate-700 bg-white/[0.04] p-5">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/10 text-xl text-blue-400">
+              <div className="flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-white/[0.04] p-5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--primary)]/10 text-xl text-[var(--accent)]">
                   02
                 </div>
                 <div>
-                  <p className="font-semibold text-white">Find your match</p>
-                  <p className="mt-1 text-sm text-slate-400">
+                  <p className="font-semibold text-[var(--foreground)]">Find your match</p>
+                  <p className="mt-1 text-sm tm-muted">
                     Connect with relevant opportunities.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 rounded-2xl border border-slate-700 bg-white/[0.04] p-5">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/10 text-xl text-blue-400">
+              <div className="flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-white/[0.04] p-5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--primary)]/10 text-xl text-[var(--accent)]">
                   03
                 </div>
                 <div>
-                  <p className="font-semibold text-white">Grow your career</p>
-                  <p className="mt-1 text-sm text-slate-400">
+                  <p className="font-semibold text-[var(--foreground)]">Grow your career</p>
+                  <p className="mt-1 text-sm tm-muted">
                     Take the next step in your journey.
                   </p>
                 </div>
               </div>
-
             </div>
           </div>
 
-          <p className="relative z-10 text-xs text-slate-500">
+          <p className="relative z-10 text-xs tm-muted">
             © 2026 TalentMatch. All rights reserved.
           </p>
         </div>
 
         {/* RIGHT PANEL */}
-        <div className="flex flex-col justify-center bg-[#111827] px-6 py-10 sm:px-12 lg:px-16">
-
+        <div className="flex flex-col justify-center bg-[var(--surface)] px-6 py-10 sm:px-12 lg:px-16">
           <div className="mb-8 md:hidden">
-            <h1 className="text-3xl font-bold text-white">
-              TalentMatch<span className="text-blue-400">.</span>
+            <h1 className="text-3xl font-bold text-[var(--foreground)]">
+              TalentMatch<span className="text-[var(--accent)]">.</span>
             </h1>
           </div>
 
           <div className="mb-7">
-            <p className="text-sm font-semibold uppercase tracking-widest text-blue-400">
+            <p className="text-sm font-semibold uppercase tracking-widest text-[var(--accent)]">
               Get started
             </p>
 
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white">
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[var(--foreground)]">
               Create your account
             </h2>
 
-            <p className="mt-3 text-sm text-slate-400">
+            <p className="mt-3 text-sm tm-muted">
               Join TalentMatch and discover new opportunities.
             </p>
           </div>
 
           <form onSubmit={submit} className="space-y-4">
-
             {/* ROLE SELECTOR */}
             <div>
-              <label className={labelClass}>
-                I am joining as
-              </label>
+              <label className="label">I am joining as</label>
 
-              <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-700 bg-[#0B1220] p-1.5">
-
+              <div className="grid grid-cols-2 gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] p-1.5">
                 {(["student", "recruiter"] as const).map((r) => (
                   <button
                     type="button"
@@ -186,28 +169,25 @@ export default function RegisterPage() {
                     onClick={() => setRole(r)}
                     className={`rounded-lg py-3 text-sm font-semibold capitalize transition-all ${
                       role === r
-                        ? "bg-blue-500 text-white shadow-lg shadow-blue-500/20"
-                        : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                        ? "bg-[var(--primary)] text-white shadow-lg"
+                        : "text-[var(--muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
                     }`}
                   >
                     {r}
                   </button>
                 ))}
-
               </div>
             </div>
 
             {/* NAME */}
             <div>
-              <label htmlFor="name" className={labelClass}>
-                Full name
-              </label>
+              <label htmlFor="name" className="label">Full name</label>
               <input
                 id="name"
                 type="text"
                 required
                 placeholder="Enter your full name"
-                className={inputClass}
+                className="input"
                 value={form.name}
                 onChange={set("name")}
               />
@@ -215,15 +195,13 @@ export default function RegisterPage() {
 
             {/* EMAIL */}
             <div>
-              <label htmlFor="email" className={labelClass}>
-                Email address
-              </label>
+              <label htmlFor="email" className="label">Email address</label>
               <input
                 id="email"
                 type="email"
                 required
                 placeholder="you@example.com"
-                className={inputClass}
+                className="input"
                 value={form.email}
                 onChange={set("email")}
               />
@@ -231,16 +209,14 @@ export default function RegisterPage() {
 
             {/* PASSWORD */}
             <div>
-              <label htmlFor="password" className={labelClass}>
-                Password
-              </label>
+              <label htmlFor="password" className="label">Password</label>
               <input
                 id="password"
                 type="password"
                 required
                 minLength={8}
                 placeholder="Minimum 8 characters"
-                className={inputClass}
+                className="input"
                 value={form.password}
                 onChange={set("password")}
               />
@@ -249,14 +225,12 @@ export default function RegisterPage() {
             {/* STUDENT FIELDS */}
             {role === "student" ? (
               <div>
-                <label htmlFor="department" className={labelClass}>
-                  Department
-                </label>
+                <label htmlFor="department" className="label">Department</label>
                 <input
                   id="department"
                   type="text"
                   placeholder="e.g. Computer Science"
-                  className={inputClass}
+                  className="input"
                   value={form.department}
                   onChange={set("department")}
                 />
@@ -265,13 +239,11 @@ export default function RegisterPage() {
               <>
                 {/* RECRUITER FIELDS */}
                 <div>
-                  <label htmlFor="company" className={labelClass}>
-                    Company
-                  </label>
+                  <label htmlFor="company" className="label">Company</label>
                   <select
                     id="company"
                     required
-                    className={`${inputClass} [color-scheme:dark]`}
+                    className="input"
                     value={form.companyId}
                     onChange={set("companyId")}
                   >
@@ -285,14 +257,12 @@ export default function RegisterPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="designation" className={labelClass}>
-                    Designation
-                  </label>
+                  <label htmlFor="designation" className="label">Designation</label>
                   <input
                     id="designation"
                     type="text"
                     placeholder="e.g. HR Manager"
-                    className={inputClass}
+                    className="input"
                     value={form.designation}
                     onChange={set("designation")}
                   />
@@ -302,7 +272,7 @@ export default function RegisterPage() {
 
             {/* ERROR */}
             {error && (
-              <p className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">
+              <p className="rounded-lg border border-[var(--danger)]/20 bg-[var(--danger)]/10 p-3 text-sm text-[var(--danger)]">
                 {error}
               </p>
             )}
@@ -311,25 +281,23 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full rounded-xl bg-blue-600 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+              className="tm-btn w-full py-3.5"
             >
               {busy ? "Creating account..." : "Create account →"}
             </button>
-
           </form>
 
-          <div className="mt-7 border-t border-slate-800 pt-6 text-center">
-            <p className="text-sm text-slate-400">
+          <div className="mt-7 border-t border-[var(--border)] pt-6 text-center">
+            <p className="text-sm tm-muted">
               Already registered?{" "}
               <Link
                 href="/login"
-                className="font-semibold text-blue-400 hover:text-blue-300"
+                className="font-semibold text-[var(--accent)] hover:opacity-80"
               >
                 Log in
               </Link>
             </p>
           </div>
-
         </div>
       </div>
     </main>
